@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>Bienvenido</h2>
+            <div class="user-info">
+                <img src="data:image/jpeg;base64,{{ face_img }}" alt="Foto del rostro" class="user-img">
+                <h4>Datos del Usuario</h4>
+                <p><strong>ID:</strong> {{ user_data['id'] }}</p>
+                <p><strong>Nombre:</strong> {{ user_data['name'] }}</p>
+                <p><strong>Último Ingreso:</strong><br> {{ user_data['last_login'] }}</p>
+            </div>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </div>
+</body>
+</html>
